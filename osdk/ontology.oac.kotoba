@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2132
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.farmforestryfisheriesadvisory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2132")
+  (:iri-base "https://itonami.cloud/ns/farm-forestry-fisheries-advisory#")
+
+  (class :farm-forestry-fisheries-advisory/AdvisorySite
+    (:extends [:kotoba/Resource])
+    (:implements [:farm-forestry-fisheries-advisory/DomainGovernedArtifact])
+    (:primary-key :farm-forestry-fisheries-advisory/siteId)
+    (:required [:farm-forestry-fisheries-advisory/siteId :farm-forestry-fisheries-advisory/siteName :farm-forestry-fisheries-advisory/siteType :farm-forestry-fisheries-advisory/geoLatitude :farm-forestry-fisheries-advisory/geoLongitude :farm-forestry-fisheries-advisory/soilHealthScore :farm-forestry-fisheries-advisory/registrationTimestamp])
+    (:invariant "An AdvisorySite must have a unique siteId and must be registered before any recommendation or risk assessment can be linked to it.")
+    (:meaning "governed-entity"))
+
+  (class :farm-forestry-fisheries-advisory/AdvisoryRecommendation
+    (:extends [:kotoba/Resource])
+    (:implements [:farm-forestry-fisheries-advisory/DomainGovernedArtifact])
+    (:primary-key :farm-forestry-fisheries-advisory/recommendationId)
+    (:required [:farm-forestry-fisheries-advisory/recommendationId :farm-forestry-fisheries-advisory/recommendationText :farm-forestry-fisheries-advisory/category :farm-forestry-fisheries-advisory/riskLevel :farm-forestry-fisheries-advisory/issuedTimestamp :farm-forestry-fisheries-advisory/requiresSignOff :farm-forestry-fisheries-advisory/siteId :farm-forestry-fisheries-advisory/actorId])
+    (:invariant "Recommendations with riskLevel of high or safety-critical must have requiresSignOff set to true and cannot be auto-approved by the governor.")
+    (:meaning "governor-policy"))
+
+  (class :farm-forestry-fisheries-advisory/RiskAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:farm-forestry-fisheries-advisory/DomainGovernedArtifact])
+    (:primary-key :farm-forestry-fisheries-advisory/assessmentId)
+    (:required [:farm-forestry-fisheries-advisory/assessmentId :farm-forestry-fisheries-advisory/riskType :farm-forestry-fisheries-advisory/severityScore :farm-forestry-fisheries-advisory/likelihoodScore :farm-forestry-fisheries-advisory/assessmentTimestamp :farm-forestry-fisheries-advisory/isEscalated :farm-forestry-fisheries-advisory/siteId])
+    (:invariant "An AdvisoryActor must be linked to exactly one AdvisoryGovernor and isGovernorCompliant must be true before proposing any new recommendation")
+    (:meaning "compliance-rule"))
+
+  (class :farm-forestry-fisheries-advisory/AdvisoryActor
+    (:extends [:kotoba/Resource])
+    (:implements [:farm-forestry-fisheries-advisory/DomainGovernedArtifact])
+    (:primary-key :farm-forestry-fisheries-advisory/actorId)
+    (:required [:farm-forestry-fisheries-advisory/actorId :farm-forestry-fisheries-advisory/actorName :farm-forestry-fisheries-advisory/actorType :farm-forestry-fisheries-advisory/governorId :farm-forestry-fisheries-advisory/lastActiveTimestamp :farm-forestry-fisheries-advisory/isGovernorCompliant])
+    (:invariant "Once an AuditLedgerEntry has isImmutable set to true, no further modifications to its properties are permitted.")
+    (:meaning "audit-integrity"))
+
+  (class :farm-forestry-fisheries-advisory/AdvisoryGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:farm-forestry-fisheries-advisory/DomainGovernedArtifact])
+    (:primary-key :farm-forestry-fisheries-advisory/governorId)
+    (:required [:farm-forestry-fisheries-advisory/governorId :farm-forestry-fisheries-advisory/governorName :farm-forestry-fisheries-advisory/policyVersion :farm-forestry-fisheries-advisory/maxAutoApproveRisk :farm-forestry-fisheries-advisory/lastPolicyUpdate :farm-forestry-fisheries-advisory/isEnforcementActive :farm-forestry-fisheries-advisory/actorId])
+    (:invariant "A RiskAssessment with severityScore >= 8 or likelihoodScore >= 8 must have isEscalated set to true and trigger governor review.")
+    (:meaning "escalation-rule"))
+
+  (class :farm-forestry-fisheries-advisory/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:farm-forestry-fisheries-advisory/DomainGovernedArtifact])
+    (:primary-key :farm-forestry-fisheries-advisory/ledgerEntryId)
+    (:required [:farm-forestry-fisheries-advisory/ledgerEntryId :farm-forestry-fisheries-advisory/eventType :farm-forestry-fisheries-advisory/eventTimestamp :farm-forestry-fisheries-advisory/actorRef :farm-forestry-fisheries-advisory/governorDecision :farm-forestry-fisheries-advisory/isImmutable :farm-forestry-fisheries-advisory/recommendationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record of an advisory action, decision, or governance event."))
+
+  (relation :farm-forestry-fisheries-advisory/siteHasRecommendation
+    (:from :farm-forestry-fisheries-advisory/AdvisorySite)
+    (:to :farm-forestry-fisheries-advisory/AdvisoryRecommendation)
+    (:foreign-key :farm-forestry-fisheries-advisory/siteId))
+
+  (relation :farm-forestry-fisheries-advisory/siteHasRiskAssessment
+    (:from :farm-forestry-fisheries-advisory/AdvisorySite)
+    (:to :farm-forestry-fisheries-advisory/RiskAssessment)
+    (:foreign-key :farm-forestry-fisheries-advisory/siteId))
+
+  (relation :farm-forestry-fisheries-advisory/actorProposesRecommendation
+    (:from :farm-forestry-fisheries-advisory/AdvisoryActor)
+    (:to :farm-forestry-fisheries-advisory/AdvisoryRecommendation)
+    (:foreign-key :farm-forestry-fisheries-advisory/actorId))
+
+  (relation :farm-forestry-fisheries-advisory/actorGovernedBy
+    (:from :farm-forestry-fisheries-advisory/AdvisoryActor)
+    (:to :farm-forestry-fisheries-advisory/AdvisoryGovernor)
+    (:foreign-key :farm-forestry-fisheries-advisory/actorId))
+
+  (relation :farm-forestry-fisheries-advisory/recommendationLedgerEntry
+    (:from :farm-forestry-fisheries-advisory/AdvisoryRecommendation)
+    (:to :farm-forestry-fisheries-advisory/AuditLedgerEntry)
+    (:foreign-key :farm-forestry-fisheries-advisory/recommendationId))
+
+  (action :farm-forestry-fisheries-advisory/register-advisory-site
+    (:target :farm-forestry-fisheries-advisory/AdvisorySite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new farm, forest, or fisheries site for advisory coverage."))
+
+  (action :farm-forestry-fisheries-advisory/issue-advisory-recommendation
+    (:target :farm-forestry-fisheries-advisory/AdvisoryRecommendation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a new advisory recommendation for a registered site."))
+
+  (action :farm-forestry-fisheries-advisory/escalate-risk-assessment
+    (:target :farm-forestry-fisheries-advisory/RiskAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a risk assessment for governor review and potential human sign-off."))
+
+  (action :farm-forestry-fisheries-advisory/approve-governor-decision
+    (:target :farm-forestry-fisheries-advisory/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governor approval decision on a pending advisory action."))
+
+  (action :farm-forestry-fisheries-advisory/block-advisory-action
+    (:target :farm-forestry-fisheries-advisory/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governor block decision preventing an advisory action from proceeding."))
+
+)
