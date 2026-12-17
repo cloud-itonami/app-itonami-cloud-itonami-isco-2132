@@ -1,22 +1,16 @@
-export {
-  approveGovernorDecision,
-  blockAdvisoryAction,
-  escalateRiskAssessment,
-  issueAdvisoryRecommendation,
-  registerAdvisorySite,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdvisoryActor,
-  AdvisoryGovernor,
-  AdvisoryRecommendation,
-  AdvisorySite,
-  AuditLedgerEntry,
-  RiskAssessment,
+  RepositoryAnchor,
+  Isco2132ConceptNode,
+  Isco2132CrosswalkEdge,
+  Isco2132Receipt,
+  Isco2132SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

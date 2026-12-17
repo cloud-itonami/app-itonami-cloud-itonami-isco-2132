@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvisorySite } from './AdvisorySite.js';
-import type { AdvisoryActor } from './AdvisoryActor.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco2132ConceptNode } from './Isco2132ConceptNode.js';
+import type { Isco2132Receipt } from './Isco2132Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdvisoryRecommendation {
+export namespace Isco2132SchemeEntry {
   export type PropertyKeys =
-    | 'actorId'
-    | 'category'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedTimestamp'
-    | 'recommendationId'
-    | 'recommendationText'
-    | 'requiresSignOff'
-    | 'riskLevel'
-    | 'siteId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly proposingActor: $SingleLinkAccessor<AdvisoryActor>;
-    readonly site: $SingleLinkAccessor<AdvisorySite>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco2132ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco2132Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,39 +88,33 @@ export namespace AdvisoryRecommendation {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecommendationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recommendationId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecommendationText'
+     *   display name: 'RevisionLabel'
      */
-    readonly recommendationText: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresSignOff'
+     *   display name: 'SchemeCode'
      */
-    readonly requiresSignOff: $PropType['boolean'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'SchemeEntryId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SiteId'
-     */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -128,35 +130,35 @@ export namespace AdvisoryRecommendation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdvisoryRecommendation, AdvisoryRecommendation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2132SchemeEntry, Isco2132SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvisoryRecommendation.Props = keyof AdvisoryRecommendation.Props,
-  > = $Osdk.Instance<AdvisoryRecommendation, OPTIONS, K>;
+    K extends keyof Isco2132SchemeEntry.Props = keyof Isco2132SchemeEntry.Props,
+  > = $Osdk.Instance<Isco2132SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvisoryRecommendation.Props = keyof AdvisoryRecommendation.Props,
+    K extends keyof Isco2132SchemeEntry.Props = keyof Isco2132SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdvisoryRecommendation extends $ObjectTypeDefinition {
+export interface Isco2132SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdvisoryRecommendation';
-  primaryKeyApiName: 'recommendationId';
+  apiName: 'Isco2132SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdvisoryRecommendation.ObjectSet;
-    props: AdvisoryRecommendation.Props;
-    linksType: AdvisoryRecommendation.Links;
-    strictProps: AdvisoryRecommendation.StrictProps;
-    requiredProps: 'recommendationId';
-    apiName: 'AdvisoryRecommendation';
-    description: 'A proposed recommendation issued by an adviser for a registered site.';
-    displayName: 'Advisory Recommendation';
+    objectSet: Isco2132SchemeEntry.ObjectSet;
+    props: Isco2132SchemeEntry.Props;
+    linksType: Isco2132SchemeEntry.Links;
+    strictProps: Isco2132SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco2132SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-2132).';
+    displayName: 'ISCO-2132 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,32 +166,39 @@ export interface AdvisoryRecommendation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      proposingActor: $ObjectMetadata.Link<AdvisoryActor, false>;
-      site: $ObjectMetadata.Link<AdvisorySite, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco2132ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco2132Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recommendationId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalParentScheme'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +226,33 @@ export interface AdvisoryRecommendation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecommendationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recommendationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecommendationText'
+       *   display name: 'RevisionLabel'
        */
-      recommendationText: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresSignOff'
+       *   display name: 'SchemeCode'
        */
-      requiresSignOff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'SchemeEntryId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SiteId'
-       */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +266,21 @@ export interface AdvisoryRecommendation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdvisoryRecommendation';
+    rid: 'ri.Isco2132SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'recommendationId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdvisoryRecommendation = {
+export const Isco2132SchemeEntry = {
   type: 'object',
-  apiName: 'AdvisoryRecommendation',
+  apiName: 'Isco2132SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recommendationId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdvisoryRecommendation',
+    rid: 'ri.Isco2132SchemeEntry',
   },
-} satisfies AdvisoryRecommendation & { internalDoNotUseMetadata: { rid: string } } as AdvisoryRecommendation;
+} satisfies Isco2132SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco2132SchemeEntry;

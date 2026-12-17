@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvisorySite } from './AdvisorySite.js';
+import type { Isco2132SchemeEntry } from './Isco2132SchemeEntry.js';
+import type { Isco2132CrosswalkEdge } from './Isco2132CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RiskAssessment {
+export namespace Isco2132ConceptNode {
   export type PropertyKeys =
-    | 'assessmentId'
-    | 'assessmentTimestamp'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'likelihoodScore'
-    | 'riskType'
-    | 'severityScore'
-    | 'siteId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly site: $SingleLinkAccessor<AdvisorySite>;
+    readonly crosswalkEdges: Isco2132CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2132SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace RiskAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LikelihoodScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly likelihoodScore: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskType'
+     *   display name: 'ParentConceptCode'
      */
-    readonly riskType: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityScore: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace RiskAssessment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RiskAssessment, RiskAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2132ConceptNode, Isco2132ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RiskAssessment.Props = keyof RiskAssessment.Props,
-  > = $Osdk.Instance<RiskAssessment, OPTIONS, K>;
+    K extends keyof Isco2132ConceptNode.Props = keyof Isco2132ConceptNode.Props,
+  > = $Osdk.Instance<Isco2132ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RiskAssessment.Props = keyof RiskAssessment.Props,
+    K extends keyof Isco2132ConceptNode.Props = keyof Isco2132ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RiskAssessment extends $ObjectTypeDefinition {
+export interface Isco2132ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RiskAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Isco2132ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RiskAssessment.ObjectSet;
-    props: RiskAssessment.Props;
-    linksType: RiskAssessment.Links;
-    strictProps: RiskAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'RiskAssessment';
-    description: 'An assessment of pest, disease, environmental, or operational risk at a site.';
-    displayName: 'Risk Assessment';
+    objectSet: Isco2132ConceptNode.ObjectSet;
+    props: Isco2132ConceptNode.Props;
+    linksType: Isco2132ConceptNode.Links;
+    strictProps: Isco2132ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco2132ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-2132 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      site: $ObjectMetadata.Link<AdvisorySite, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco2132CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2132SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalLabel'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'HierarchyDepth'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LikelihoodScore'
+       *   display name: 'OntologyVerificationState'
        */
-      likelihoodScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskType'
+       *   display name: 'ParentConceptCode'
        */
-      riskType: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeEntryId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RiskAssessment';
+    rid: 'ri.Isco2132ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RiskAssessment = {
+export const Isco2132ConceptNode = {
   type: 'object',
-  apiName: 'RiskAssessment',
+  apiName: 'Isco2132ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RiskAssessment',
+    rid: 'ri.Isco2132ConceptNode',
   },
-} satisfies RiskAssessment & { internalDoNotUseMetadata: { rid: string } } as RiskAssessment;
+} satisfies Isco2132ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco2132ConceptNode;
