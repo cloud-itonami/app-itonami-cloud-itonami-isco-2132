@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvisoryRecommendation } from './AdvisoryRecommendation.js';
-import type { AdvisoryGovernor } from './AdvisoryGovernor.js';
+import type { Isco2132ConceptNode } from './Isco2132ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,51 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdvisoryActor {
+export namespace Isco2132CrosswalkEdge {
   export type PropertyKeys =
-    | 'actorId'
-    | 'actorName'
-    | 'actorType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isGovernorCompliant'
-    | 'lastActiveTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedActors: AdvisoryGovernor.ObjectSet;
-    readonly proposedRecommendations: AdvisoryRecommendation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2132ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly actorName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorType'
-     */
-    readonly actorType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace AdvisoryActor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsGovernorCompliant'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isGovernorCompliant: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastActiveTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace AdvisoryActor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdvisoryActor, AdvisoryActor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2132CrosswalkEdge, Isco2132CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvisoryActor.Props = keyof AdvisoryActor.Props,
-  > = $Osdk.Instance<AdvisoryActor, OPTIONS, K>;
+    K extends keyof Isco2132CrosswalkEdge.Props = keyof Isco2132CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2132CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvisoryActor.Props = keyof AdvisoryActor.Props,
+    K extends keyof Isco2132CrosswalkEdge.Props = keyof Isco2132CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdvisoryActor extends $ObjectTypeDefinition {
+export interface Isco2132CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdvisoryActor';
-  primaryKeyApiName: 'actorId';
+  apiName: 'Isco2132CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdvisoryActor.ObjectSet;
-    props: AdvisoryActor.Props;
-    linksType: AdvisoryActor.Links;
-    strictProps: AdvisoryActor.StrictProps;
-    requiredProps: 'actorId';
-    apiName: 'AdvisoryActor';
-    description: 'A human or automated actor that proposes advisory actions under governor gating.';
-    displayName: 'Advisory Actor';
+    objectSet: Isco2132CrosswalkEdge.ObjectSet;
+    props: Isco2132CrosswalkEdge.Props;
+    linksType: Isco2132CrosswalkEdge.Links;
+    strictProps: Isco2132CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2132CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2132 concepts to external registries.';
+    displayName: 'ISCO-2132 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,43 +160,42 @@ export interface AdvisoryActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedActors: $ObjectMetadata.Link<AdvisoryGovernor, true>;
-      proposedRecommendations: $ObjectMetadata.Link<AdvisoryRecommendation, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2132ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'actorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'ConceptNodeId'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorType'
-       */
-      actorType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface AdvisoryActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsGovernorCompliant'
+       *   display name: 'OntologyVerificationState'
        */
-      isGovernorCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastActiveTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface AdvisoryActor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdvisoryActor';
+    rid: 'ri.Isco2132CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'actorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdvisoryActor = {
+export const Isco2132CrosswalkEdge = {
   type: 'object',
-  apiName: 'AdvisoryActor',
+  apiName: 'Isco2132CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'actorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdvisoryActor',
+    rid: 'ri.Isco2132CrosswalkEdge',
   },
-} satisfies AdvisoryActor & { internalDoNotUseMetadata: { rid: string } } as AdvisoryActor;
+} satisfies Isco2132CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2132CrosswalkEdge;
